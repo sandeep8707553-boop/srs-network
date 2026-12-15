@@ -18,7 +18,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; touch-action: manipulation; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
     header {
       background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
@@ -28,7 +28,7 @@
       top: 0;
       z-index: 20;
     }
-    .brand { display: flex; align-items: center; justify-content: space-between; max-width: 720px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; justify-content: space-between; max-width: 720px; margin: 0 auto; gap: 8px; }
     .logo-wrap { display: flex; align-items: center; gap: 10px; }
     .logo-badge {
       width: 40px; height: 40px; border-radius: 10px;
@@ -36,12 +36,14 @@
       color: #0f172a; font-weight: 900; font-size: 16px;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
     }
     .brand h1 { font-size: 18px; letter-spacing: 0.5px; color: var(--gold-light); }
     .brand p { font-size: 11px; color: var(--muted); }
     .mode-pill {
       font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
       background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);
+      text-align: center;
     }
     .mode-pill.pro {
       background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4);
@@ -54,8 +56,8 @@
     }
     .tab-btn {
       background: transparent; border: none; color: var(--muted);
-      padding: 10px 6px; border-radius: 8px; font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: 0.2s;
+      padding: 12px 6px; border-radius: 8px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: 0.2s; min-height: 44px;
     }
     .tab-btn.active { background: var(--gold); color: #0f172a; }
     .banner {
@@ -84,7 +86,7 @@
     }
     .btn {
       width: 100%; padding: 11px; border: none; border-radius: 10px;
-      font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.15s;
+      font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.15s; min-height: 42px;
     }
     .btn-gold { background: var(--gold); color: #0f172a; }
     .btn-green { background: var(--green); color: #06281e; }
@@ -133,15 +135,15 @@
         <p>Self-Service Work & Business Platform</p>
       </div>
     </div>
-    <div id="modeBadge" class="mode-pill">🚀 LAUNCH MODE (FREE UNLOCK)</div>
+    <div id="modeBadge" class="mode-pill">LAUNCH MODE (FREE UNLOCK)</div>
   </div>
 </header>
 
 <div class="container">
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('jobs', this)">📋 उपलब्ध काम</button>
-    <button class="tab-btn" onclick="switchTab('post', this)">➕ काम डालें</button>
-    <button class="tab-btn" onclick="switchTab('admin', this)">🔐 एडमिन कंट्रोल</button>
+    <button type="button" id="btn-jobs" class="tab-btn active" onclick="switchTab('jobs', this)">उपलब्ध काम</button>
+    <button type="button" id="btn-post" class="tab-btn" onclick="switchTab('post', this)">+ काम डालें</button>
+    <button type="button" id="btn-admin" class="tab-btn" onclick="switchTab('admin', this)">एडमिन कंट्रोल</button>
   </div>
 
   <!-- TAB 1: JOBS LIST -->
@@ -174,19 +176,19 @@
       <label>काम का पूरा विवरण</label>
       <textarea id="pDesc" rows="3" placeholder="काम कब करना है और क्या-क्या करना है, संक्षेप में लिखें..."></textarea>
 
-      <button class="btn btn-gold" style="margin-top:14px;" onclick="submitJob()">🚀 काम तुरंत लाइव करें</button>
+      <button type="button" class="btn btn-gold" style="margin-top:14px;" onclick="submitJob()">काम तुरंत लाइव करें</button>
     </div>
   </div>
 
   <!-- TAB 3: OWNER ADMIN PANEL -->
   <div id="tab-admin" class="hidden">
     <div id="adminLockCard" class="card">
-      <h2 style="font-size:17px; margin-bottom:6px; color:var(--gold-light);">🔐 ओनर मास्टर कंट्रोल</h2>
+      <h2 style="font-size:17px; margin-bottom:6px; color:var(--gold-light);">ओनर मास्टर कंट्रोल</h2>
       <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">यह सेक्शन केवल SRS नेटवर्क एडमिन के लिए है। (डिफ़ॉल्ट PIN: 1111)</p>
       <input type="password" id="pinInput" placeholder="4-अंकों का PIN डालें" maxlength="6" />
       <div class="action-row" style="margin-top:10px;">
-        <button class="btn btn-gold" onclick="unlockAdmin()">अनलॉक करें</button>
-        <button class="btn btn-outline" onclick="document.getElementById('pinInput').value='1111'; unlockAdmin();">1111 भरें</button>
+        <button type="button" class="btn btn-gold" onclick="unlockAdmin()">अनलॉक करें</button>
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('pinInput').value='1111'; unlockAdmin();">1111 भरें</button>
       </div>
     </div>
 
@@ -199,16 +201,16 @@
       </div>
 
       <div class="card">
-        <h3 style="font-size:15px; color:var(--gold-light); margin-bottom:8px;">⚡ बिज़नेस स्टेज स्विच (1-क्लिक बदलाव)</h3>
+        <h3 style="font-size:15px; color:var(--gold-light); margin-bottom:8px;">बिज़नेस स्टेज स्विच (1-क्लिक बदलाव)</h3>
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
           <b>Launch Mode:</b> नंबर अनलॉक FREE (₹0) + हल्का कमीशन (2%–5%) ताकि ग्राहक तेज़ी से जुड़ें।<br/>
           <b>Regular Pro Mode:</b> ₹19 / ₹29 / ₹45 / ₹99 अनलॉक फीस + 10% कमीशन।
         </p>
-        <button id="toggleModeBtn" class="btn btn-green" onclick="toggleBusinessMode()"></button>
+        <button type="button" id="toggleModeBtn" class="btn btn-green" onclick="toggleBusinessMode()"></button>
       </div>
 
       <div class="card">
-        <h3 style="font-size:15px; color:var(--gold-light); margin-bottom:6px;">💳 कमीशन व UPI सेटिंग्स</h3>
+        <h3 style="font-size:15px; color:var(--gold-light); margin-bottom:6px;">कमीशन व UPI सेटिंग्स</h3>
         <label>आपका SRS UPI ID (जहाँ वर्कर कमीशन/फीस भेजेंगे)</label>
         <input type="text" id="cfgUpi" />
 
@@ -217,18 +219,18 @@
 
         <label>नए पोस्ट चालू/बंद (Emergency Freeze)</label>
         <select id="cfgAllowPost">
-          <option value="yes">✅ चालू (कोई भी काम डाल सकता है)</option>
-          <option value="no">⛔ बंद (नए काम पोस्ट करना रोकें)</option>
+          <option value="yes">चालू (कोई भी काम डाल सकता है)</option>
+          <option value="no">बंद (नए काम पोस्ट करना रोकें)</option>
         </select>
 
         <label>नया एडमिन PIN सेट करें</label>
         <input type="text" id="cfgPin" maxlength="6" />
 
-        <button class="btn btn-gold" style="margin-top:12px;" onclick="saveSettings()">💾 सेटिंग्स सेव करें</button>
+        <button type="button" class="btn btn-gold" style="margin-top:12px;" onclick="saveSettings()">सेटिंग्स सेव करें</button>
       </div>
 
       <div class="card">
-        <h3 style="font-size:15px; color:var(--gold-light); margin-bottom:8px;">🛡️ लाइव पोस्ट मॉडरेशन (हटाने का अधिकार)</h3>
+        <h3 style="font-size:15px; color:var(--gold-light); margin-bottom:8px;">लाइव पोस्ट मॉडरेशन (हटाने का अधिकार)</h3>
         <div id="adminJobsList"></div>
       </div>
     </div>
@@ -238,11 +240,11 @@
 <div id="toast" class="toast"></div>
 
 <script>
-  const STORAGE_KEY = 'srs_network_v3';
+  const STORAGE_KEY = 'srs_network_v4';
 
   const defaultData = {
     settings: {
-      mode: 'launch', // 'launch' or 'pro'
+      mode: 'launch',
       upi: 'srsnetwork@upi',
       commissionPct: 2,
       allowPost: 'yes',
@@ -285,10 +287,28 @@
     ]
   };
 
-  let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaultData));
+      const parsed = JSON.parse(raw);
+      return {
+        settings: Object.assign({}, defaultData.settings, parsed.settings || {}),
+        stats: Object.assign({}, defaultData.stats, parsed.stats || {}),
+        unlockedIds: Array.isArray(parsed.unlockedIds) ? parsed.unlockedIds : [],
+        jobs: Array.isArray(parsed.jobs) && parsed.jobs.length ? parsed.jobs : JSON.parse(JSON.stringify(defaultData.jobs))
+      };
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+  }
+
+  let state = loadState();
 
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
   }
 
   function showToast(msg) {
@@ -308,11 +328,14 @@
 
   function switchTab(tab, btn) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    const activeBtn = btn || document.getElementById('btn-' + tab);
+    if (activeBtn) activeBtn.classList.add('active');
     ['jobs', 'post', 'admin'].forEach(id => {
-      document.getElementById('tab-' + id).classList.add('hidden');
+      const el = document.getElementById('tab-' + id);
+      if (el) el.classList.add('hidden');
     });
-    document.getElementById('tab-' + tab).classList.remove('hidden');
+    const target = document.getElementById('tab-' + tab);
+    if (target) target.classList.remove('hidden');
     if (tab === 'jobs') renderJobs();
     if (tab === 'admin') renderAdmin();
   }
@@ -322,19 +345,20 @@
     const banner = document.getElementById('modeInfoBanner');
     const pct = state.settings.commissionPct;
     if (state.settings.mode === 'launch') {
-      badge.textContent = '🚀 LAUNCH OFFER (FREE UNLOCK)';
+      badge.textContent = 'LAUNCH OFFER (FREE UNLOCK)';
       badge.className = 'mode-pill';
-      banner.innerHTML = `🎉 <b>लॉन्च ऑफर चालू:</b> अभी क्लाइंट का नंबर अनलॉक करना <b>पूरी तरह FREE (₹0)</b> है! काम पक्का होने पर केवल <b>${pct}%</b> SRS नेटवर्क कमीशन UPI (<b>${state.settings.upi}</b>) पर भेजें।`;
+      banner.innerHTML = `<b>लॉन्च ऑफर चालू:</b> अभी क्लाइंट का नंबर अनलॉक करना <b>पूरी तरह FREE (₹0)</b> है! काम पक्का होने पर केवल <b>${pct}%</b> SRS नेटवर्क कमीशन UPI (<b>${state.settings.upi}</b>) पर भेजें।`;
     } else {
-      badge.textContent = '💎 PRO MODE (₹19–₹99 SLAB)';
+      badge.textContent = 'PRO MODE (₹19–₹99 SLAB)';
       badge.className = 'mode-pill pro';
-      banner.innerHTML = `💼 <b>रेगुलर बिज़नेस मोड:</b> बजट के अनुसार अनलॉक शुल्क (₹19 / ₹29 / ₹45 / ₹99) + <b>${pct}%</b> प्लेटफॉर्म कमीशन लागू है।`;
+      banner.innerHTML = `<b>रेगुलर बिज़नेस मोड:</b> बजट के अनुसार अनलॉक शुल्क (₹19 / ₹29 / ₹45 / ₹99) + <b>${pct}%</b> प्लेटफॉर्म कमीशन लागू है।`;
     }
   }
 
   function renderJobs() {
     renderHeader();
     const list = document.getElementById('jobsList');
+    if (!list) return;
     list.innerHTML = '';
     const pct = Number(state.settings.commissionPct) || 0;
 
@@ -352,29 +376,29 @@
           <div class="budget-tag">₹${job.budget}</div>
         </div>
         <div class="meta">
-          <span>👤 ${job.client}</span>
-          <span>📍 ${job.location}</span>
+          <span>क्लाइंट: ${job.client}</span>
+          <span>स्थान: ${job.location}</span>
         </div>
         <div class="desc">${job.desc}</div>
         <div class="split-box">
-          <span>👷 आपकी बचत: <b style="color:#34d399;">₹${workerNet}</b></span>
-          <span>🏢 SRS कमीशन (${pct}%): <b style="color:#fbbf24;">₹${commAmt}</b></span>
+          <span>आपकी बचत: <b style="color:#34d399;">₹${workerNet}</b></span>
+          <span>SRS कमीशन (${pct}%): <b style="color:#fbbf24;">₹${commAmt}</b></span>
         </div>
         ${isUnlocked ? `
           <div class="contact-revealed">
-            <div style="font-size:13px; font-weight:800; color:#34d399;">✅ नंबर अनलॉक हो गया है: +91 ${job.phone}</div>
+            <div style="font-size:13px; font-weight:800; color:#34d399;">नंबर अनलॉक हो गया है: +91 ${job.phone}</div>
             <div style="font-size:11px; color:#cbd5e1; margin-top:4px;">
               सीधे बात करके काम और पेमेंट तय करें। डील पूरी होने पर <b>₹${commAmt}</b> कमीशन UPI: <b>${state.settings.upi}</b> पर भेजें।
             </div>
             <div class="action-row">
-              <a href="tel:+91${job.phone}" style="background:#10b981; color:#052e16;">📞 अभी कॉल करें</a>
-              <a href="https://wa.me/91${job.phone}?text=${encodeURIComponent('नमस्ते ' + job.client + ', मैंने SRS NETWORK पर आपका काम (' + job.title + ') देखा है।')}" target="_blank" style="background:#38bdf8; color:#082f49;">💬 WhatsApp करें</a>
+              <a href="tel:+91${job.phone}" style="background:#10b981; color:#052e16;">अभी कॉल करें</a>
+              <a href="https://wa.me/91${job.phone}?text=${encodeURIComponent('नमस्ते ' + job.client + ', मैंने SRS NETWORK पर आपका काम (' + job.title + ') देखा है।')}" target="_blank" style="background:#38bdf8; color:#082f49;">WhatsApp करें</a>
             </div>
           </div>
         ` : `
           <div id="action-${job.id}">
-            <button class="btn btn-gold" onclick="startUnlock('${job.id}', ${fee}, ${commAmt})">
-              ${fee === 0 ? '🔓 नंबर FREE में अनलॉक करें (₹0)' : `🔓 नंबर अनलॉक करें (शुल्क ₹${fee})`}
+            <button type="button" class="btn btn-gold" onclick="startUnlock('${job.id}', ${fee}, ${commAmt})">
+              ${fee === 0 ? 'नंबर FREE में अनलॉक करें (₹0)' : `नंबर अनलॉक करें (शुल्क ₹${fee})`}
             </button>
           </div>
           <div id="paybox-${job.id}" class="unlock-box hidden">
@@ -386,7 +410,7 @@
               भुगतान करने के बाद नीचे ट्रांजैक्शन / UTR नंबर (या नाम) डालकर कन्फर्म करें:
             </p>
             <input type="text" id="utr-${job.id}" placeholder="12-अंकों का UTR नंबर या अपना नाम लिखें" style="margin-top:8px;" />
-            <button class="btn btn-green" style="margin-top:8px;" onclick="confirmPaidUnlock('${job.id}', ${fee}, ${commAmt})">✅ भुगतान हो गया, नंबर दिखाएं</button>
+            <button type="button" class="btn btn-green" style="margin-top:8px;" onclick="confirmPaidUnlock('${job.id}', ${fee}, ${commAmt})">भुगतान हो गया, नंबर दिखाएं</button>
           </div>
         `}
       `;
@@ -401,7 +425,7 @@
       state.stats.commEarned += commAmt;
       saveState();
       renderJobs();
-      showToast('🎉 नंबर अनलॉक हो गया! अब सीधे बात करें।');
+      showToast('नंबर अनलॉक हो गया! अब सीधे बात करें।');
     } else {
       document.getElementById('action-' + jobId).classList.add('hidden');
       document.getElementById('paybox-' + jobId).classList.remove('hidden');
@@ -411,7 +435,7 @@
   function confirmPaidUnlock(jobId, fee, commAmt) {
     const utr = document.getElementById('utr-' + jobId).value.trim();
     if (utr.length < 3) {
-      showToast('⚠️ कृपया UTR नंबर या अपना नाम लिखें');
+      showToast('कृपया UTR नंबर या अपना नाम लिखें');
       return;
     }
     state.unlockedIds.push(jobId);
@@ -420,12 +444,12 @@
     state.stats.commEarned += commAmt;
     saveState();
     renderJobs();
-    showToast(`✅ ₹${fee} सत्यापित! नंबर अनलॉक हो गया।`);
+    showToast(`₹${fee} सत्यापित! नंबर अनलॉक हो गया।`);
   }
 
   function submitJob() {
     if (state.settings.allowPost === 'no') {
-      showToast('⛔ एडमिन द्वारा नए पोस्ट अभी अस्थायी रूप से रोके गए हैं।');
+      showToast('एडमिन द्वारा नए पोस्ट अभी अस्थायी रूप से रोके गए हैं।');
       return;
     }
     const title = document.getElementById('pTitle').value.trim();
@@ -436,7 +460,7 @@
     const desc = document.getElementById('pDesc').value.trim();
 
     if (!title || !client || phone.length < 10 || !location || budget <= 0) {
-      showToast('⚠️ कृपया सभी जानकारी और 10 अंकों का नंबर सही से भरें।');
+      showToast('कृपया सभी जानकारी और 10 अंकों का नंबर सही से भरें।');
       return;
     }
 
@@ -451,30 +475,479 @@
     });
     saveState();
 
-    ['pTitle', 'pClient', 'pPhone', 'pLoc', 'pBudget', 'pDesc'].forEach(id => {
-      document.getElementById(id).value = '';
-    });
+    ['pTit<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRS NETWORK — Work & Business Network</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card2: #162032;
+      --border: #334155;
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --green: #10b981;
+      --blue: #38bdf8;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; touch-action: manipulation; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+    header {
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; justify-content: space-between; max-width: 720px; margin: 0 auto; gap: 8px; }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a; font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 18px; letter-spacing: 0.5px; color: var(--gold-light); }
+    .brand p { font-size: 11px; color: var(--muted); }
+    .mode-pill {
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4);
+      text-align: center;
+    }
+    .mode-pill.pro {
+      background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4);
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: var(--card2); padding: 6px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--muted);
+      padding: 12px 6px; border-radius: 8px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: 0.2s; min-height: 44px;
+    }
+    .tab-btn.active { background: var(--gold); color: #0f172a; }
+    .banner {
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 10px 12px; border-radius: 10px; font-size: 12px; color: #bae6fd;
+      margin-bottom: 14px; line-height: 1.5;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px; margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .job-title { font-size: 16px; font-weight: 800; color: #fff; }
+    .budget-tag {
+      background: rgba(16, 185, 129, 0.16); color: #34d399;
+      padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 14px; white-space: nowrap;
+    }
+    .meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .desc { font-size: 13px; color: #e2e8f0; line-height: 1.5; margin-bottom: 12px; }
+    .split-box {
+      background: var(--card2); border: 1px dashed var(--border);
+      border-radius: 10px; padding: 9px 11px; font-size: 12px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      width: 100%; padding: 11px; border: none; border-radius: 10px;
+      font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.15s; min-height: 42px;
+    }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-green { background: var(--green); color: #06281e; }
+    .btn-blue { background: var(--blue); color: #082f49; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .unlock-box {
+      background: #0b1120; border: 1px solid var(--gold);
+      border-radius: 10px; padding: 12px; margin-top: 10px;
+    }
+    .contact-revealed {
+      background: rgba(16, 185, 129, 0.12); border: 1px solid var(--green);
+      border-radius: 10px; padding: 12px; margin-top: 10px;
+    }
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .action-row a {
+      text-align: center; text-decoration: none; padding: 9px; border-radius: 8px;
+      font-size: 13px; font-weight: 700;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; margin-top: 10px; font-weight: 600; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: #0b1120; color: #fff; font-size: 14px;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-card { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat-card span { font-size: 11px; color: var(--muted); display: block; }
+    .stat-card strong { font-size: 18px; color: var(--gold-light); margin-top: 4px; display: block; }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #052e16; font-weight: 800; font-size: 13px;
+      padding: 10px 18px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      z-index: 50; display: none;
+    }
+  </style>
+</head>
+<body>
 
-    showToast('🚀 आपका काम तुरंत लाइव हो गया है!');
-    switchTab('jobs', document.querySelectorAll('.tab-btn')[0]);
-  }
+<header>
+  <div class="brand">
+    <div class="logo-wrap">
+      <div class="logo-badge">SRS</div>
+      <div>
+        <h1>SRS NETWORK</h1>
+        <p>Self-Service Work & Business Platform</p>
+      </div>
+    </div>
+    <div id="modeBadge" class="mode-pill">LAUNCH MODE (FREE UNLOCK)</div>
+  </div>
+</header>
 
-  function unlockAdmin() {
-    const entered = document.getElementById('pinInput').value.trim();
-    if (entered === state.settings.pin) {
-      document.getElementById('adminLockCard').classList.add('hidden');
-      document.getElementById('adminPanel').classList.remove('hidden');
-      renderAdmin();
-      showToast('🔓 एडमिन कंट्रोल खुल गया है');
-    } else {
-      showToast('❌ गलत PIN! दोबारा कोशिश करें।');
+<div class="container">
+  <div class="tabs">
+    <button type="button" id="btn-jobs" class="tab-btn active" onclick="switchTab('jobs', this)">उपलब्ध काम</button>
+    <button type="button" id="btn-post" class="tab-btn" onclick="switchTab('post', this)">+ काम डालें</button>
+    <button type="button" id="btn-admin" class="tab-btn" onclick="switchTab('admin', this)">एडमिन कंट्रोल</button>
+  </div>
+
+  <!-- TAB 1: JOBS LIST -->
+  <div id="tab-jobs">
+    <div id="modeInfoBanner" class="banner"></div>
+    <div id="jobsList"></div>
+  </div>
+
+  <!-- TAB 2: SELF-SERVICE POST JOB -->
+  <div id="tab-post" class="hidden">
+    <div class="card">
+      <h2 style="font-size:17px; margin-bottom:4px; color:var(--gold-light);">अपना काम खुद पोस्ट करें (Self-Service)</h2>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">फॉर्म भरें—काम तुरंत लाइव होगा और कारीगर/वर्कर सीधे आपसे संपर्क करेंगे।</p>
+
+      <label>काम का शीर्षक (जैसे: घर की लाइट फिटिंग / दुकान हेल्पर)</label>
+      <input type="text" id="pTitle" placeholder="काम का नाम लिखें" />
+
+      <label>आपका नाम या दुकान का नाम</label>
+      <input type="text" id="pClient" placeholder="अपना नाम लिखें" />
+
+      <label>आपका मोबाइल / WhatsApp नंबर (10 अंक)</label>
+      <input type="tel" id="pPhone" placeholder="उदा. 9876543210" maxlength="10" />
+
+      <label>लोकेशन / गाँव या शहर</label>
+      <input type="text" id="pLoc" placeholder="उदा. भदोही / वाराणसी" />
+
+      <label>काम का कुल बजट (₹ में)</label>
+      <input type="number" id="pBudget" placeholder="उदा. 1000" />
+
+      <label>काम का पूरा विवरण</label>
+      <textarea id="pDesc" rows="3" placeholder="काम कब करना है और क्या-क्या करना है, संक्षेप में लिखें..."></textarea>
+
+      <button type="button" class="btn btn-gold" style="margin-top:14px;" onclick="submitJob()">काम तुरंत लाइव करें</button>
+    </div>
+  </div>
+
+  <!-- TAB 3: OWNER ADMIN PANEL -->
+  <div id="tab-admin" class="hidden">
+    <div id="adminLockCard" class="card">
+      <h2 style="font-size:17px; margin-bottom:6px; color:var(--gold-light);">ओनर मास्टर कंट्रोल</h2>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">यह सेक्शन केवल SRS नेटवर्क एडमिन के लिए है। (डिफ़ॉल्ट PIN: 1111)</p>
+      <input type="password" id="pinInput" placeholder="4-अंकों का PIN डालें" maxlength="6" />
+      <div class="action-row" style="margin-top:10px;">
+        <button type="button" class="btn btn-gold" onclick="unlockAdmin()">अनलॉक करें</button>
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('pinInput').value='1111'; unlockAdmin();">1111 भरें</button>
+      </div>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card"><span>कुल लाइव काम</span><strong id="statJobs">0</strong></div>
+        <div class="stat-card"><span>कुल अनलॉक लीड्स</span><strong id="statUnlocks">0</strong></div>
+        <div class="stat-card"><span>अनलॉक फीस कमाई</span><strong id="statFeeEarn">₹0</strong></div>
+        <div class="stat-card"><span>अनुमानित कमीशन %</span><strong id="statCommEarn">₹0</strong></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px; color:var(--gold-light); margin-bottom:8px;">बिज़नेस स्टेज स्विच (1-क्लिक बदलाव)</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+          <b>Launch Mode:</b> नंबर अनलॉक FREE (₹0) + हल्का कमीशन (2%–5%) ताकि ग्राहक तेज़ी से जुड़ें।<br/>
+          <b>Regular Pro Mode:</b> ₹19 / ₹29 / ₹45 / ₹99 अनलॉक फीस + 10% कमीशन।
+        </p>
+        <button type="button" id="toggleModeBtn" class="btn btn-green" onclick="toggleBusinessMode()"></button>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px; color:var(--gold-light); margin-bottom:6px;">कमीशन व UPI सेटिंग्स</h3>
+        <label>आपका SRS UPI ID (जहाँ वर्कर कमीशन/फीस भेजेंगे)</label>
+        <input type="text" id="cfgUpi" />
+
+        <label>प्लेटफॉर्म कमीशन प्रतिशत (% में — जैसे 2, 4, 5 या 10)</label>
+        <input type="number" id="cfgComm" min="0" max="50" />
+
+        <label>नए पोस्ट चालू/बंद (Emergency Freeze)</label>
+        <select id="cfgAllowPost">
+          <option value="yes">चालू (कोई भी काम डाल सकता है)</option>
+          <option value="no">बंद (नए काम पोस्ट करना रोकें)</option>
+        </select>
+
+        <label>नया एडमिन PIN सेट करें</label>
+        <input type="text" id="cfgPin" maxlength="6" />
+
+        <button type="button" class="btn btn-gold" style="margin-top:12px;" onclick="saveSettings()">सेटिंग्स सेव करें</button>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px; color:var(--gold-light); margin-bottom:8px;">लाइव पोस्ट मॉडरेशन (हटाने का अधिकार)</h3>
+        <div id="adminJobsList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'srs_network_v4';
+
+  const defaultData = {
+    settings: {
+      mode: 'launch',
+      upi: 'srsnetwork@upi',
+      commissionPct: 2,
+      allowPost: 'yes',
+      pin: '1111'
+    },
+    stats: {
+      unlockCount: 0,
+      feeEarned: 0,
+      commEarned: 0
+    },
+    unlockedIds: [],
+    jobs: [
+      {
+        id: 'j1',
+        title: 'शादी और पंडाल लाइट डेकोरेशन वायरिंग',
+        client: 'रमेश गुप्ता',
+        phone: '9839001122',
+        location: 'भदोही बाज़ार',
+        budget: 2500,
+        desc: '2 दिन के कार्यक्रम के लिए झालर, हैलोजन और मेन बोर्ड कनेक्शन का काम। पेमेंट काम खत्म होते ही नकद/UPI से।'
+      },
+      {
+        id: 'j2',
+        title: 'दुकान के लिए 2 हेल्पर लड़कों की ज़रूरत',
+        client: 'माँ विंध्यवासिनी ट्रेडर्स',
+        phone: '9415002233',
+        location: 'वाराणसी (लंका रोड)',
+        budget: 600,
+        desc: 'सुबह 10 से शाम 7 बजे तक सामान लोडिंग और पैकिंग का काम। रोज़ाना शाम को पेमेंट मिलेगा।'
+      },
+      {
+        id: 'j3',
+        title: 'नए मकान की पूरी अंडरग्राउंड बिजली वायरिंग',
+        client: 'डॉ. एस. के. सिंह',
+        phone: '9919003344',
+        location: 'ज्ञानपुर, भदोही',
+        budget: 6500,
+        desc: '4 कमरे और हॉल की कंसील्ड पाइप व वायरिंग फिटिंग का ठेका। अनुभवी इलेक्ट्रीशियन सीधे संपर्क करें।'
+      }
+    ]
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaultData));
+      const parsed = JSON.parse(raw);
+      return {
+        settings: Object.assign({}, defaultData.settings, parsed.settings || {}),
+        stats: Object.assign({}, defaultData.stats, parsed.stats || {}),
+        unlockedIds: Array.isArray(parsed.unlockedIds) ? parsed.unlockedIds : [],
+        jobs: Array.isArray(parsed.jobs) && parsed.jobs.length ? parsed.jobs : JSON.parse(JSON.stringify(defaultData.jobs))
+      };
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultData));
     }
   }
 
-  function renderAdmin() {
-    document.getElementById('statJobs').textContent = state.jobs.length;
-    document.getElementById('statUnlocks').textContent = state.stats.unlockCount;
-    document.getElementById('statFeeEarn').textContent = '₹' + state.stats.feeEarned;
-    document.getElementById('statCommEarn').textContent = '₹' + state.stats.commEarned;
+  let state = loadState();
 
-    do
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2800);
+  }
+
+  function getUnlockSlab(budget) {
+    if (state.settings.mode === 'launch') return 0;
+    if (budget <= 500) return 19;
+    if (budget <= 2000) return 29;
+    if (budget <= 5000) return 45;
+    return 99;
+  }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const activeBtn = btn || document.getElementById('btn-' + tab);
+    if (activeBtn) activeBtn.classList.add('active');
+    ['jobs', 'post', 'admin'].forEach(id => {
+      const el = document.getElementById('tab-' + id);
+      if (el) el.classList.add('hidden');
+    });
+    const target = document.getElementById('tab-' + tab);
+    if (target) target.classList.remove('hidden');
+    if (tab === 'jobs') renderJobs();
+    if (tab === 'admin') renderAdmin();
+  }
+
+  function renderHeader() {
+    const badge = document.getElementById('modeBadge');
+    const banner = document.getElementById('modeInfoBanner');
+    const pct = state.settings.commissionPct;
+    if (state.settings.mode === 'launch') {
+      badge.textContent = 'LAUNCH OFFER (FREE UNLOCK)';
+      badge.className = 'mode-pill';
+      banner.innerHTML = `<b>लॉन्च ऑफर चालू:</b> अभी क्लाइंट का नंबर अनलॉक करना <b>पूरी तरह FREE (₹0)</b> है! काम पक्का होने पर केवल <b>${pct}%</b> SRS नेटवर्क कमीशन UPI (<b>${state.settings.upi}</b>) पर भेजें।`;
+    } else {
+      badge.textContent = 'PRO MODE (₹19–₹99 SLAB)';
+      badge.className = 'mode-pill pro';
+      banner.innerHTML = `<b>रेगुलर बिज़नेस मोड:</b> बजट के अनुसार अनलॉक शुल्क (₹19 / ₹29 / ₹45 / ₹99) + <b>${pct}%</b> प्लेटफॉर्म कमीशन लागू है।`;
+    }
+  }
+
+  function renderJobs() {
+    renderHeader();
+    const list = document.getElementById('jobsList');
+    if (!list) return;
+    list.innerHTML = '';
+    const pct = Number(state.settings.commissionPct) || 0;
+
+    state.jobs.forEach(job => {
+      const fee = getUnlockSlab(job.budget);
+      const commAmt = Math.round((job.budget * pct) / 100);
+      const workerNet = job.budget - commAmt;
+      const isUnlocked = state.unlockedIds.includes(job.id);
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="job-title">${job.title}</div>
+          <div class="budget-tag">₹${job.budget}</div>
+        </div>
+        <div class="meta">
+          <span>क्लाइंट: ${job.client}</span>
+          <span>स्थान: ${job.location}</span>
+        </div>
+        <div class="desc">${job.desc}</div>
+        <div class="split-box">
+          <span>आपकी बचत: <b style="color:#34d399;">₹${workerNet}</b></span>
+          <span>SRS कमीशन (${pct}%): <b style="color:#fbbf24;">₹${commAmt}</b></span>
+        </div>
+        ${isUnlocked ? `
+          <div class="contact-revealed">
+            <div style="font-size:13px; font-weight:800; color:#34d399;">नंबर अनलॉक हो गया है: +91 ${job.phone}</div>
+            <div style="font-size:11px; color:#cbd5e1; margin-top:4px;">
+              सीधे बात करके काम और पेमेंट तय करें। डील पूरी होने पर <b>₹${commAmt}</b> कमीशन UPI: <b>${state.settings.upi}</b> पर भेजें।
+            </div>
+            <div class="action-row">
+              <a href="tel:+91${job.phone}" style="background:#10b981; color:#052e16;">अभी कॉल करें</a>
+              <a href="https://wa.me/91${job.phone}?text=${encodeURIComponent('नमस्ते ' + job.client + ', मैंने SRS NETWORK पर आपका काम (' + job.title + ') देखा है।')}" target="_blank" style="background:#38bdf8; color:#082f49;">WhatsApp करें</a>
+            </div>
+          </div>
+        ` : `
+          <div id="action-${job.id}">
+            <button type="button" class="btn btn-gold" onclick="startUnlock('${job.id}', ${fee}, ${commAmt})">
+              ${fee === 0 ? 'नंबर FREE में अनलॉक करें (₹0)' : `नंबर अनलॉक करें (शुल्क ₹${fee})`}
+            </button>
+          </div>
+          <div id="paybox-${job.id}" class="unlock-box hidden">
+            <div style="font-size:13px; font-weight:800; color:var(--gold-light); margin-bottom:6px;">
+              अनलॉक शुल्क: ₹${fee} भेजें
+            </div>
+            <p style="font-size:12px; color:#cbd5e1; line-height:1.4;">
+              इस UPI ID पर <b>₹${fee}</b> भेजें: <b style="color:#38bdf8;">${state.settings.upi}</b><br/>
+              भुगतान करने के बाद नीचे ट्रांजैक्शन / UTR नंबर (या नाम) डालकर कन्फर्म करें:
+            </p>
+            <input type="text" id="utr-${job.id}" placeholder="12-अंकों का UTR नंबर या अपना नाम लिखें" style="margin-top:8px;" />
+            <button type="button" class="btn btn-green" style="margin-top:8px;" onclick="confirmPaidUnlock('${job.id}', ${fee}, ${commAmt})">भुगतान हो गया, नंबर दिखाएं</button>
+          </div>
+        `}
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function startUnlock(jobId, fee, commAmt) {
+    if (fee === 0) {
+      state.unlockedIds.push(jobId);
+      state.stats.unlockCount += 1;
+      state.stats.commEarned += commAmt;
+      saveState();
+      renderJobs();
+      showToast('नंबर अनलॉक हो गया! अब सीधे बात करें।');
+    } else {
+      document.getElementById('action-' + jobId).classList.add('hidden');
+      document.getElementById('paybox-' + jobId).classList.remove('hidden');
+    }
+  }
+
+  function confirmPaidUnlock(jobId, fee, commAmt) {
+    const utr = document.getElementById('utr-' + jobId).value.trim();
+    if (utr.length < 3) {
+      showToast('कृपया UTR नंबर या अपना नाम लिखें');
+      return;
+    }
+    state.unlockedIds.push(jobId);
+    state.stats.unlockCount += 1;
+    state.stats.feeEarned += fee;
+    state.stats.commEarned += commAmt;
+    saveState();
+    renderJobs();
+    showToast(`₹${fee} सत्यापित! नंबर अनलॉक हो गया।`);
+  }
+
+  function submitJob() {
+    if (state.settings.allowPost === 'no') {
+      showToast('एडमिन द्वारा नए पोस्ट अभी अस्थायी रूप से रोके गए हैं।');
+      return;
+    }
+    const title = document.getElementById('pTitle').value.trim();
+    const client = document.getElementById('pClient').value.trim();
+    const phone = document.getElementById('pPhone').value.trim();
+    const location = document.getElementById('pLoc').value.trim();
+    const budget = Number(document.getElementById('pBudget').value);
+    const desc = document.getElementById('pDesc').value.trim();
+
+    if (!title || !client || phone.length < 10 || !location || budget <= 0) {
+      showToast('कृपया सभी जानकारी और 10 अंकों का नंबर सही से भरें।');
+      return;
+    }
+
+    state.jobs.unshift({
+      id: 'j' + Date.now(),
+      title,
+      client,
+      phone,
+      location,
+      budget,
+      desc: desc || 'सीधे कॉल या WhatsApp करके काम की पूरी जानकारी लें।'
+    });
+    
